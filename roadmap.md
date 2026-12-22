@@ -158,3 +158,4 @@
 - [x] Nail Art 1: ganti desain kukunya saja dengan desain dari foto baru (cokelat cat eye, ujung emas, mutiara), bentuk kuku dan pegangan tetap; lalu diganti lagi ke desain nude ujung maroon polkadot, permata dan garis perak
 - [x] Nail Art 1: kuku di kartu jangan sama semua, model polkadot dari foto hanya satu contoh, kuku lain beda model senada
 - [x] Feed Beauty "Perkenalkan" dengan logo Ku Kuku dari owner (bingkai GGS Beauty, pill "part of GGS Beauty": Ku Kuku identitas sendiri di bawah GGS Beauty), di grup Cewek Terbaru
+- [x] Nail Art 1: tema Natal merah hanya di sepuluh kuku tempel pada kartu; kuku di tangan dikembalikan ke foto awal (marun berkilau)
