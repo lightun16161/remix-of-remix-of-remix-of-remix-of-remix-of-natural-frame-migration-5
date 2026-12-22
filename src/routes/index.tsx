@@ -17,6 +17,7 @@ import reminder from "@/assets/ggs-reminder-promo-minggu-13-desember.png";
 import story from "@/assets/ggs-story-reservasi-nail-menyatu-halus.png";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png";
+import beforeAfterCowok from "@/assets/ggs-cowok-before-after-potongan.png";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png";
 import majalah1 from "@/assets/ggs-beauty-majalah-lembut-01-nail.png";
 import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png";
@@ -174,10 +175,15 @@ const OVERLAY: Poster[] = [
   { label: "Promo Akhir Tahun", src: overlayAkhirTahun, file: "ggs-overlay-teks-promo-akhir-tahun.png", width: 1431, height: 612, overlay: true, alt: "Teks overlay video berlatar transparan untuk ditempel di pinggir kiri frame: tiga pita rata kiri, hitam bertulisan emas Masa akhir tahun caludi, merah muda bertulisan putih harus gaya bareng GGS, hitam bertulisan emas Promo 30%" },
 ];
 
+const HASIL_COWOK: Poster[] = [
+  { label: "Before After", src: beforeAfterCowok, file: "ggs-cowok-before-after-potongan-HD.png", alt: "GGS Barber Hairstudio, perbedaan potongan: Before hitam putih, pelanggan berambut tebal memakai kain cukur, After berwarna, potongan rapi dengan fade di samping, capster berkaus kuning GGS Studio di belakangnya; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
+];
+
 const GROUPS = [
   { label: "Promo Bersama", posters: PROMO },
   { label: "Harga Beauty", posters: HARGA_BEAUTY },
   { label: "Harga Cowok", posters: HARGA_COWOK },
+  { label: "Hasil Potong Cowok", posters: HASIL_COWOK },
   { label: "Hari Ini Libur", posters: LIBUR },
   { label: "Pakem Cowok", posters: [] },
   { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
@@ -197,7 +203,7 @@ function Index() {
   const [slide, setSlide] = useState(0);
   const posters = GROUPS[group]?.posters ?? PROMO;
   const p = posters[slide] ?? posters[0];
-  const isPakem = group === 4;
+  const isPakem = GROUPS[group]?.label === "Pakem Cowok";
   const groupVideo = posters.find((x) => x.video);
   const imageSrc = p && !isPakem ? p.src : null;
   useEffect(() => {
