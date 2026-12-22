@@ -1,5 +1,6 @@
-"""GGS Beauty x GGS Barber "Selamat Hari Ibu" greeting poster, 2160x2880: title, a line of thanks and one wide photo
-card (a mother between her daughter and son) signed by both brands, under the lifted header and two-brand footer
+"""GGS Beauty x GGS Barber "Selamat Hari Ibu" greeting poster, 2160x2880: title and a line of thanks on a
+paper veil that melts into one full-bleed natural photo (a mother at home with her daughter and son), signed by both
+brands, under the lifted header and two-brand footer
 (build_contact_center_collab.py above its "# --- content" marker).
 Run with COLLAB_DIR holding collab.png (the libur collab poster), fonts/ (playfair, playfair-italic, dmsans, righteous)
 and the PHOTO file; the output path is the first argument."""
@@ -9,6 +10,18 @@ KICKER, LEAD, TITLE = '2 2   D E S E M B E R   2 0 2 6', 'Selamat', 'Hari Ibu'
 SUB = 'Terima kasih, Ibu, untuk cinta yang tak pernah habis'
 SIGN = 'Dari keluarga GGS Beauty & GGS Barber'
 PHOTO, PHOTO_CY = 'ibu.png', .5            # photo file in COLLAB_DIR and its vertical centering (0 top, 1 bottom)
+PHOTO_DY = 400                                 # pixels the photo is moved down
+VEIL, VEIL_A = [0, .38, .455, .505, 1], [1, .93, .6, 0, 0]     # paper strength down the poster (fraction of height, opacity)
+# full-bleed natural photo: paper (with the lifted header) on top melts into the photo behind the title, footer re-laid over it
+p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
+p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
+ox, oy = (p.width - W) // 2, round((p.height - H) * PHOTO_CY); p = p.crop((ox, oy, ox + W, oy + H))
+if PHOTO_DY:                                   # push the family below the title; the gap above is the photo's own top strip, blurred, under the veil
+    q = p.crop((0, 0, W, 60)).resize((W, H)).filter(ImageFilter.GaussianBlur(40)); q.paste(p, (0, PHOTO_DY)); p = q
+veil = np.interp(ys / H, VEIL, VEIL_A)[:, None, None]
+img = Image.fromarray((np.asarray(img, np.float32) * veil + np.asarray(p, np.float32) * (1 - veil)).astype(np.uint8))
+shadow(img, both, (0, -10), 30, .4); shadow(img, med, (0, 12), 22, .45)
+img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
 d = ImageDraw.Draw(img)
 kf = F('dmsans', 46, 700); kw = d.textlength(KICKER, font=kf)
 d.rounded_rectangle((CX - kw / 2 - 62, 560, CX + kw / 2 + 62, 656), radius=48, fill=INK); d.text((CX, 608), KICKER, font=kf, fill=BLUSH, anchor='mm')
@@ -20,16 +33,7 @@ d = ImageDraw.Draw(img)
 d.line((CX - 420, 1190, CX - 60, 1190), fill=ROSE, width=6); d.line((CX + 60, 1190, CX + 420, 1190), fill=GOLD, width=6)
 d.regular_polygon((CX, 1190, 22), 4, rotation=45, fill=INK)
 d.text((CX, 1272), SUB, font=F('dmsans', 60, 600), fill=INK, anchor='mm')
-# photo card with a rose-to-gold ring and the signature pill riding its bottom edge
-x0, y0, x1, y1 = 110, 1360, 2050, 2400; w, h = x1 - x0, y1 - y0
-cm = Image.new('L', (W, H), 0); ImageDraw.Draw(cm).rounded_rectangle((x0, y0, x1, y1), radius=70, fill=255)
-shadow(img, cm, (0, 22), 38, .35)
-p = Image.open(DIR + PHOTO).convert('RGB'); k = max(w / p.width, h / p.height)
-p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
-ox, oy = (p.width - w) // 2, round((p.height - h) * PHOTO_CY)
-layer = Image.new('RGB', (W, H), CARD); layer.paste(p.crop((ox, oy, ox + w, oy + h)), (x0, y0)); img.paste(layer, (0, 0), cm)
-ring = Image.new('L', (W, H), 0); ImageDraw.Draw(ring).rounded_rectangle((x0, y0, x1, y1), radius=70, outline=255, width=8)
-img.paste(hgrad([(226, 110, 160), (214, 168, 74)], [0, 1], x0, x1), (0, 0), ring)
+y1 = 2400
 d = ImageDraw.Draw(img); sf = F('dmsans', 50, 700); sw = d.textlength(SIGN, font=sf)
 sm = Image.new('L', (W, H), 0); ImageDraw.Draw(sm).rounded_rectangle((CX - sw / 2 - 70, y1 - 56, CX + sw / 2 + 70, y1 + 56), radius=56, fill=255)
 shadow(img, sm, (0, 10), 14, .3); img.paste(Image.new('RGB', (W, H), INK), (0, 0), sm)
