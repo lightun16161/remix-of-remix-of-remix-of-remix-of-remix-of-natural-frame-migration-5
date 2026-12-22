@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 OUT, BEFORE, AFTER = sys.argv[1:4]
 FRAME = os.environ.get('FRAME', 'src/assets/ggs-cowok-libur-latar-foto.png')
 FONTS = os.environ.get('FONTS', '/tmp/ba/fonts/')
-KICKER, HEAD, TITLE_A, TITLE_B = 'P E R B E D A A N', 'POTONGAN', 'BEFORE', 'AFTER'   # KICKER and HEAD sit in the header between the logos
+KICKER, HEAD, TITLE_A, TITLE_B = 'P E R B E D A A N   P O T O N G A N', os.environ.get('NAMA', 'OLDSCHOOL'), 'BEFORE', 'AFTER'   # KICKER and HEAD sit in the header between the logos
 TAG = 'Potong rapi di GGS Barber'
 OX = (int(os.environ.get('OX_BEFORE', 70)), int(os.environ.get('OX_AFTER', 30)))   # horizontal crop offset per photo
 W, H = 2160, 2880
@@ -21,8 +21,10 @@ img = Image.new('RGB', (W, H), INK)
 img.paste(frame.crop((0, 0, W, 575)), (0, 0))
 d = ImageDraw.Draw(img)
 d.rectangle((120, 575, 2040, 580), fill=GOLD)
-d.text((W / 2, 205), KICKER, font=F('Poppins-SemiBold', 56), fill=GOLD, anchor='mm')
-hf = F('Poppins-ExtraBoldItalic', 168); hw = d.textlength(HEAD, font=hf)
+d.text((W / 2, 205), KICKER, font=F('Poppins-SemiBold', 46), fill=GOLD, anchor='mm')
+hs = 168
+while d.textlength(HEAD, font=F('Poppins-ExtraBoldItalic', hs)) > 1140: hs -= 4      # the cut name must fit between the logos
+hf = F('Poppins-ExtraBoldItalic', hs); hw = d.textlength(HEAD, font=hf)
 d.text((W / 2, 335), HEAD, font=hf, fill=INK, anchor='mm')
 d.polygon([(W / 2 - hw / 2 + 10, 436), (W / 2 + hw / 2 + 10, 436), (W / 2 + hw / 2 - 2, 458), (W / 2 - hw / 2 - 2, 458)], fill=GOLD)
 

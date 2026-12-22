@@ -176,7 +176,7 @@ const OVERLAY: Poster[] = [
 ];
 
 const HASIL_COWOK: Poster[] = [
-  { label: "Before After", src: beforeAfterCowok, file: "ggs-cowok-before-after-potongan-HD.png", alt: "GGS Barber Hairstudio, perbedaan potongan: Before hitam putih, pelanggan berambut tebal memakai kain cukur, After berwarna, potongan rapi dengan fade di samping, capster berkaus kuning GGS Studio di belakangnya; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
+  { label: "Before After", src: beforeAfterCowok, file: "ggs-cowok-before-after-potongan-HD.png", alt: "GGS Barber Hairstudio, perbedaan potongan Oldschool: Before hitam putih, pelanggan berambut tebal memakai kain cukur, After berwarna, potongan rapi dengan fade di samping, capster berkaus kuning GGS Studio di belakangnya; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
 ];
 
 const GROUPS = [
