@@ -9,6 +9,8 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 OUT, BEFORE, AFTER = sys.argv[1:4]
 FRAME = os.environ.get('FRAME', 'src/assets/ggs-cowok-libur-latar-foto.png')
 FONTS = os.environ.get('FONTS', '/tmp/ba/fonts/')
+ART = os.environ.get('JUDUL_ART', 'src/assets/ggs-judul-oldschool.png')   # AI lettering for the title, used when NAMA is OLDSCHOOL
+ART_W, ART_Y = 1180, 470
 HEAD, TITLE_A, TITLE_B = os.environ.get('NAMA', 'OLDSCHOOL'), 'BEFORE', 'AFTER'
 TAG = 'Potong rapi di GGS Barber'
 OX = (int(os.environ.get('OX_BEFORE', 170)), int(os.environ.get('OX_AFTER', 80)))   # horizontal crop offset per photo
@@ -66,11 +68,25 @@ img.paste(Image.new('RGB', (W, 570), (8, 8, 8)), (0, 0), key)
 
 # title under the logos
 d = ImageDraw.Draw(img)
-hs = 170
-while d.textlength(HEAD, font=F('Poppins-ExtraBoldItalic', hs)) > 1700: hs -= 4
-hf = F('Poppins-ExtraBoldItalic', hs); hw = d.textlength(HEAD, font=hf)
-d.text((W / 2, 725), HEAD, font=hf, fill=INK, anchor='mm')
-d.polygon([(W / 2 - hw / 2 + 10, 837), (W / 2 + hw / 2 + 10, 837), (W / 2 + hw / 2 - 2, 859), (W / 2 - hw / 2 - 2, 859)], fill=GOLD)
+if HEAD == 'OLDSCHOOL' and os.path.exists(ART):
+    # AI-drawn lettering on white: key the white away, keep black and gold, fit it under the logos
+    a = np.asarray(Image.open(ART).convert('RGB'), dtype=np.float32)
+    al = np.clip((255 - a.min(axis=2)) / 110, 0, 1)
+    rgb = np.clip((a - 255 * (1 - al[..., None])) / np.maximum(al[..., None], .05), 0, 255)
+    art = Image.fromarray(np.dstack([rgb, al * 255]).astype(np.uint8), 'RGBA')
+    art = art.crop(art.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
+    art = art.resize((ART_W, round(art.height * ART_W / art.width)), Image.LANCZOS)
+    glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    glow.paste(Image.new('RGBA', art.size, PAPER + (255,)), ((W - ART_W) // 2, ART_Y), art.getchannel('A'))
+    glow = glow.filter(ImageFilter.GaussianBlur(26))
+    img.paste(glow, (0, 0), glow.getchannel('A').point(lambda v: min(255, int(v * 1.2))))
+    img.paste(art, ((W - ART_W) // 2, ART_Y), art)
+else:
+    hs = 170
+    while d.textlength(HEAD, font=F('Poppins-ExtraBoldItalic', hs)) > 1700: hs -= 4
+    hf = F('Poppins-ExtraBoldItalic', hs); hw = d.textlength(HEAD, font=hf)
+    d.text((W / 2, 725), HEAD, font=hf, fill=INK, anchor='mm')
+    d.polygon([(W / 2 - hw / 2 + 10, 837), (W / 2 + hw / 2 + 10, 837), (W / 2 + hw / 2 - 2, 859), (W / 2 - hw / 2 - 2, 859)], fill=GOLD)
 
 # arrow badge on the cut
 cy = 1900; cx = round(XT + (XB - XT) * cy / Y1)

@@ -161,3 +161,4 @@
 - [x] Nail Art 1: tema Natal merah hanya di sepuluh kuku tempel pada kartu; kuku di tangan dikembalikan ke foto awal (marun berkilau)
 - [x] Slide Nail Art baru seperti Nail Art 1 (tangan memegang kartu Press on Nails) dengan sepuluh kuku kartu berdesain foto owner: dasar putih susu, ujung cat eye marun, pita pink 3D
 - [x] Poster Cowok Before/After (perbedaan potongan) dari dua foto owner, grup baru "Hasil Potong Cowok"
+- [ ] Poster Before/After Cowok: judul OLDSCHOOL jadi tipografi kreatif buatan AI (huruf besar-kecil), tanpa tulisan "Perbedaan Potongan"
