@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 OUT, BEFORE, AFTER = sys.argv[1:4]
 FRAME = os.environ.get('FRAME', 'src/assets/ggs-cowok-libur-latar-foto.png')
 FONTS = os.environ.get('FONTS', '/tmp/ba/fonts/')
-KICKER, HEAD, TITLE_A, TITLE_B = 'P E R B E D A A N   P O T O N G A N', os.environ.get('NAMA', 'OLDSCHOOL'), 'BEFORE', 'AFTER'
+HEAD, TITLE_A, TITLE_B = os.environ.get('NAMA', 'OLDSCHOOL'), 'BEFORE', 'AFTER'
 TAG = 'Potong rapi di GGS Barber'
 OX = (int(os.environ.get('OX_BEFORE', 170)), int(os.environ.get('OX_AFTER', 80)))   # horizontal crop offset per photo
 W, H = 2160, 2880
@@ -66,12 +66,11 @@ img.paste(Image.new('RGB', (W, 570), (8, 8, 8)), (0, 0), key)
 
 # title under the logos
 d = ImageDraw.Draw(img)
-d.text((W / 2, 632), KICKER, font=F('Poppins-SemiBold', 50), fill=GOLD, anchor='mm')
 hs = 170
 while d.textlength(HEAD, font=F('Poppins-ExtraBoldItalic', hs)) > 1700: hs -= 4
 hf = F('Poppins-ExtraBoldItalic', hs); hw = d.textlength(HEAD, font=hf)
-d.text((W / 2, 770), HEAD, font=hf, fill=INK, anchor='mm')
-d.polygon([(W / 2 - hw / 2 + 10, 882), (W / 2 + hw / 2 + 10, 882), (W / 2 + hw / 2 - 2, 904), (W / 2 - hw / 2 - 2, 904)], fill=GOLD)
+d.text((W / 2, 725), HEAD, font=hf, fill=INK, anchor='mm')
+d.polygon([(W / 2 - hw / 2 + 10, 837), (W / 2 + hw / 2 + 10, 837), (W / 2 + hw / 2 - 2, 859), (W / 2 - hw / 2 - 2, 859)], fill=GOLD)
 
 # arrow badge on the cut
 cy = 1900; cx = round(XT + (XB - XT) * cy / Y1)
