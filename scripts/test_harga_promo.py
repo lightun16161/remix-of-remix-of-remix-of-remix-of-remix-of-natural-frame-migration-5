@@ -81,3 +81,6 @@ def test_cowok_price_list_is_complete():
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'): f(); print('ok', n)
+
+def test_keratin_smoothing_cowok_cewek_750_at_50_percent_is_375():
+    assert harga_promo('750.000', 0.5) == '375.000'
