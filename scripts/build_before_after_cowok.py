@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 OUT, BEFORE, AFTER = sys.argv[1:4]
 FRAME = os.environ.get('FRAME', 'src/assets/ggs-cowok-libur-latar-foto.png')
 FONTS = os.environ.get('FONTS', '/tmp/ba/fonts/')
-ART = os.environ.get('JUDUL_ART', 'src/assets/ggs-judul-oldschool.png')   # AI lettering for the title, used when NAMA is OLDSCHOOL
-ART_W, ART_Y = 1180, 470
+ART = os.environ.get('JUDUL_ART', 'src/assets/ggs-judul-oldschool.png')   # AI block lettering (transparent PNG) for the title, used when NAMA is OLDSCHOOL
+ART_W, ART_Y = 940, 500
 HEAD, TITLE_A, TITLE_B = os.environ.get('NAMA', 'OLDSCHOOL'), 'BEFORE', 'AFTER'
 TAG = 'Potong rapi di GGS Barber'
 OX = (int(os.environ.get('OX_BEFORE', 170)), int(os.environ.get('OX_AFTER', 80)))   # horizontal crop offset per photo
@@ -69,17 +69,15 @@ img.paste(Image.new('RGB', (W, 570), (8, 8, 8)), (0, 0), key)
 # title under the logos
 d = ImageDraw.Draw(img)
 if HEAD == 'OLDSCHOOL' and os.path.exists(ART):
-    # AI-drawn lettering on white: key the white away, keep black and gold, fit it under the logos
-    a = np.asarray(Image.open(ART).convert('RGB'), dtype=np.float32)
-    al = np.clip((255 - a.min(axis=2)) / 110, 0, 1)
-    rgb = np.clip((a - 255 * (1 - al[..., None])) / np.maximum(al[..., None], .05), 0, 255)
-    art = Image.fromarray(np.dstack([rgb, al * 255]).astype(np.uint8), 'RGBA')
+    # AI-drawn block lettering with its own transparency; small see-through slivers between letters are filled as shadow
+    from scipy import ndimage
+    a = np.asarray(Image.open(ART).convert('RGBA')).copy()
+    lab, _ = ndimage.label(a[..., 3] < 128)
+    speck = (lab > 0) & (np.bincount(lab.ravel())[lab] < 1500)
+    a[speck] = (8, 8, 8, 255)
+    art = Image.fromarray(a, 'RGBA')
     art = art.crop(art.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
     art = art.resize((ART_W, round(art.height * ART_W / art.width)), Image.LANCZOS)
-    glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    glow.paste(Image.new('RGBA', art.size, PAPER + (255,)), ((W - ART_W) // 2, ART_Y), art.getchannel('A'))
-    glow = glow.filter(ImageFilter.GaussianBlur(26))
-    img.paste(glow, (0, 0), glow.getchannel('A').point(lambda v: min(255, int(v * 1.2))))
     img.paste(art, ((W - ART_W) // 2, ART_Y), art)
 else:
     hs = 170
