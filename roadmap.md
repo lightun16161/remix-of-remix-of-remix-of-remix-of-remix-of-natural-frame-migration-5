@@ -179,3 +179,4 @@
 - [x] Konten lucu Beauty "nanti aku ke store langsung aja": 5 slide (macet, hujan, banjir, puting beliung, demo), logo di papan tiang diperjelas, teks pembuka
 - [x] Konten lucu Beauty: tulisan bawah "Depannya lagi …" dihapus dari kelima slide
 - [x] Konten lucu Beauty: slide salju setelah slide Demo
+- [x] Konten lucu Beauty: keenam slide diubah ke ukuran Reels 9:16 (2160 × 3840)

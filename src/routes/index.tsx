@@ -28,12 +28,12 @@ import cbdCreambath from "@/assets/ggs-beauty-cbd-creambath-lega.png";
 import nailArt1 from "@/assets/ggs-beauty-nail-art-natal-01.png";
 import nailArt2 from "@/assets/ggs-beauty-nail-art-polka-02.png";
 import nailArt3 from "@/assets/ggs-beauty-nail-art-cat-eye-pita-03.png";
-import nungguinMacet from "@/assets/ggs-beauty-konten-nungguin-macet.png";
-import nungguinHujan from "@/assets/ggs-beauty-konten-nungguin-hujan.png";
-import nungguinBanjir from "@/assets/ggs-beauty-konten-nungguin-banjir.png";
-import nungguinBeliung from "@/assets/ggs-beauty-konten-nungguin-beliung.png";
-import nungguinDemo from "@/assets/ggs-beauty-konten-nungguin-demo.png";
-import nungguinSalju from "@/assets/ggs-beauty-konten-nungguin-salju.png";
+import nungguinMacet from "@/assets/ggs-beauty-konten-nungguin-macet-reels.png";
+import nungguinHujan from "@/assets/ggs-beauty-konten-nungguin-hujan-reels.png";
+import nungguinBanjir from "@/assets/ggs-beauty-konten-nungguin-banjir-reels.png";
+import nungguinBeliung from "@/assets/ggs-beauty-konten-nungguin-beliung-reels.png";
+import nungguinDemo from "@/assets/ggs-beauty-konten-nungguin-demo-reels.png";
+import nungguinSalju from "@/assets/ggs-beauty-konten-nungguin-salju-reels.png";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png";
 import hairDuo from "@/assets/ggs-beauty-hair-curly-we-are-open.png";
 import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
@@ -151,12 +151,12 @@ const CEWEK_TERBARU: Poster[] = [
 ];
 
 const KONTEN_LUCU: Poster[] = [
-  { label: "Nungguin Customer: Macet", src: nungguinMacet, file: "ggs-beauty-konten-nungguin-macet-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya macet total penuh mobil dan motor" },
-  { label: "Nungguin Customer: Hujan", src: nungguinHujan, file: "ggs-beauty-konten-nungguin-hujan-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya hujan deras dengan jalan basah dan kilat" },
-  { label: "Nungguin Customer: Banjir", src: nungguinBanjir, file: "ggs-beauty-konten-nungguin-banjir-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya banjir cokelat dengan mobil terendam dan orang naik perahu karet" },
-  { label: "Nungguin Customer: Puting Beliung", src: nungguinBeliung, file: "ggs-beauty-konten-nungguin-beliung-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya puting beliung dengan atap seng, payung dan kursi plastik beterbangan" },
-  { label: "Nungguin Customer: Demo", src: nungguinDemo, file: "ggs-beauty-konten-nungguin-demo-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya demo ramai dengan bendera dan spanduk" },
-  { label: "Nungguin Customer: Salju", src: nungguinSalju, file: "ggs-beauty-konten-nungguin-salju-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya badai salju tebal dengan atap dan motor tertimbun salju serta boneka salju di pinggir jalan" },
+  { label: "Nungguin Customer: Macet", src: nungguinMacet, file: "ggs-beauty-konten-nungguin-macet-reels-HD.png", height: 3840, alt: "Konten lucu Reels 9:16 GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya macet total penuh mobil dan motor" },
+  { label: "Nungguin Customer: Hujan", src: nungguinHujan, file: "ggs-beauty-konten-nungguin-hujan-reels-HD.png", height: 3840, alt: "Konten lucu Reels 9:16 GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya hujan deras dengan jalan basah dan kilat" },
+  { label: "Nungguin Customer: Banjir", src: nungguinBanjir, file: "ggs-beauty-konten-nungguin-banjir-reels-HD.png", height: 3840, alt: "Konten lucu Reels 9:16 GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya banjir cokelat dengan mobil terendam dan orang naik perahu karet" },
+  { label: "Nungguin Customer: Puting Beliung", src: nungguinBeliung, file: "ggs-beauty-konten-nungguin-beliung-reels-HD.png", height: 3840, alt: "Konten lucu Reels 9:16 GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya puting beliung dengan atap seng, payung dan kursi plastik beterbangan" },
+  { label: "Nungguin Customer: Demo", src: nungguinDemo, file: "ggs-beauty-konten-nungguin-demo-reels-HD.png", height: 3840, alt: "Konten lucu Reels 9:16 GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya demo ramai dengan bendera dan spanduk" },
+  { label: "Nungguin Customer: Salju", src: nungguinSalju, file: "ggs-beauty-konten-nungguin-salju-reels-HD.png", height: 3840, alt: "Konten lucu Reels 9:16 GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya badai salju tebal dengan atap dan motor tertimbun salju serta boneka salju di pinggir jalan" },
 ];
 
 const CONTACT: Poster[] = [
