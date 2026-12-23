@@ -170,3 +170,4 @@
 - [x] Akustik Malam Natal: rapikan potongan foto Si Mata Kaca (tepi rambut/kepala terlihat terpotong-potong)
 - [x] Akustik Malam Natal: gitar di belakang Si Mata Kaca terlihat menembus muka, pisahkan dari kepala
 - [x] Akustik Malam Natal: tanggal, jam dan nama pindah ke bawah judul
+- [x] Akustik Malam Natal: promo akhir tahun di poster (30% all treatment, Keratin Smoothing cowok & cewek 750.000 jadi 375.000)

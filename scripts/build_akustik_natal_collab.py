@@ -8,6 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_contact_center_collab.py')).read().split('# --- content')[0])
 sys.path.insert(0, HERE)
 from pertajam_foto import tajam
+from harga_promo import harga_promo
+# promo shown on the event poster: two cards beside the performer's head (set PROMO_KICKER = '' to leave them out)
+PROMO_KICKER, PROMO_UNTIL = 'PROMO AKHIR TAHUN', 's.d. 31 Desember 2026'
+ALL_PCT, ALL_WHAT = 30, 'ALL TREATMENT'
+ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'KERATIN SMOOTHING', 'Cowok & Cewek', '750.000', .5
+CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, width and side margin of the promo cards
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
 PHOTO = 'bg.png'
@@ -75,4 +81,24 @@ ww = d.textlength(WITH, font=wf); wb = (CX - ww / 2 - 60, WY - 62, CX + ww / 2 +
 glow(lambda g: g.rounded_rectangle(wb, radius=62, fill=255), (0, 10), 14, .6)
 ImageDraw.Draw(img).rounded_rectangle(wb, radius=62, fill=NIGHT)
 ImageDraw.Draw(img).text((CX, WY), WITH, font=wf, fill=(255, 250, 244), anchor='mm')
+if PROMO_KICKER:
+    for i in (0, 1):
+        x0 = CARD_M if i == 0 else W - CARD_M - CARD_W; box = (x0, CARD_Y, x0 + CARD_W, CARD_Y + CARD_H); cx = x0 + CARD_W // 2
+        glow(lambda g: g.rounded_rectangle(box, radius=56, fill=255), (0, 14), 22, .7)
+        cm = Image.new('L', (W, H), 0); ImageDraw.Draw(cm).rounded_rectangle(box, radius=56, fill=236)
+        img.paste(Image.new('RGB', (W, H), NIGHT), (0, 0), cm); d = ImageDraw.Draw(img)
+        d.rounded_rectangle(box, radius=56, outline=YELLOW if i == 0 else ROSE, width=6)
+        if i == 0:
+            d.text((cx, CARD_Y + 70), ' '.join(PROMO_KICKER.replace(' ', '  ')), font=F('dmsans', 34, 700), fill=GL, anchor='mm')
+            d.text((cx, CARD_Y + 218), f'{ALL_PCT}%', font=F2('anton', 230), fill=YELLOW, anchor='mm')
+            d.text((cx, CARD_Y + 368), ALL_WHAT, font=F('dmsans', 62, 800), fill=(255, 250, 244), anchor='mm')
+            d.text((cx, CARD_Y + 430), PROMO_UNTIL, font=F('dmsans', 36, 600), fill=GL, anchor='mm')
+        else:
+            d.text((cx, CARD_Y + 74), ITEM, font=F('dmsans', 52, 800), fill=(255, 250, 244), anchor='mm')
+            d.text((cx, CARD_Y + 138), ITEM_WHO, font=F('dmsans', 42, 600), fill=GL, anchor='mm')
+            nf = F('dmsans', 50, 600); nt = f'Rp {ITEM_NORMAL}'; nw = d.textlength(nt, font=nf)
+            d.text((cx, CARD_Y + 218), nt, font=nf, fill=(190, 180, 176), anchor='mm'); d.line((cx - nw / 2 - 12, CARD_Y + 221, cx + nw / 2 + 12, CARD_Y + 221), fill=ROSE, width=6)
+            d.text((cx, CARD_Y + 318), f'Rp {harga_promo(ITEM_NORMAL, ITEM_DISKON)}', font=F('dmsans', 104, 800), fill=YELLOW, anchor='mm')
+            bt = f'DISKON {round(ITEM_DISKON * 100)}%'; bf = F('dmsans', 40, 800); bw = d.textlength(bt, font=bf)
+            d.rounded_rectangle((cx - bw / 2 - 40, CARD_Y + 390, cx + bw / 2 + 40, CARD_Y + 450), radius=30, fill=ROSE); d.text((cx, CARD_Y + 420), bt, font=bf, fill=(255, 255, 255), anchor='mm')
 img.save(sys.argv[1] if len(sys.argv) > 1 else DIR + 'akustik-natal.png', optimize=True)
