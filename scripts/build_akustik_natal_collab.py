@@ -8,13 +8,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_contact_center_collab.py')).read().split('# --- content')[0])
 sys.path.insert(0, HERE)
 from pertajam_foto import tajam
-KICKER, TITLE, SCRIPT = 'L I V E   M U S I C', 'AKUSTIK', 'Malam Natal'
+TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
 PHOTO = 'bg.png'
 PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; pills then move onto the chest
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 ART = os.environ.get('JUDUL_ART', os.path.join(HERE, '../src/assets/ggs-judul-akustik-malam-natal.png'))   # AI lettering of both title lines (transparent PNG); set JUDUL_ART='' for the font title
-ART_W, ART_Y = 1720, 740
+ART_W, ART_Y = 1280, 800
 HDR = 520                                    # the brand row (logos, wordmarks) sits above this line, straight on the photo
 p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
 p = tajam(p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS), 1.0, 60, 2)
@@ -46,9 +46,6 @@ d = ImageDraw.Draw(img)
 def F2(name, s): return ImageFont.truetype(FONTS + name + '.ttf', s)
 def glow(draw_fn, off, blur, strength):
     m = Image.new('L', (W, H), 0); draw_fn(ImageDraw.Draw(m)); shadow(img, m, off, blur, strength, (0, 0, 0)); return m
-kf = F('dmsans', 50, 700); d.text((CX, 660), KICKER, font=kf, fill=GL, anchor='mm')
-kw = d.textlength(KICKER, font=kf)
-d.line((CX - kw / 2 - 260, 660, CX - kw / 2 - 50, 660), fill=ROSE, width=6); d.line((CX + kw / 2 + 50, 660, CX + kw / 2 + 260, 660), fill=GL, width=6)
 ts = 620
 while d.textlength(TITLE, font=F2('anton', ts)) > 1860: ts -= 6
 tf = F2('anton', ts)
