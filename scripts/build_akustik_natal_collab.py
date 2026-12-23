@@ -15,11 +15,14 @@ ALL_PCT, ALL_WHAT = 30, 'ALL TREATMENT'
 ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'KERATIN SMOOTHING', 'Khusus Cewek', '750.000', .5
 CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, width and side margin of the promo cards
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
-DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '17.00 – selesai', 'Bersama Si Mata Kaca'
+DATE, TIME = 'Jumat, 25 Desember 2026', '17.00 – selesai'
+WITH = os.environ.get('WITH', 'Bersama Si Mata Kaca')         # the page version passes the DJ's name here as well
 OPEN = 'Terbuka untuk Umum'                                 # pill beside the performer's name ('' leaves it out)
 PHOTO = 'bg.png'
 P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
-PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
+PERSON2 = os.environ.get('PERSON2')                         # optional second cut-out (the DJ): both then stand side by side under one row of wide promo cards
+P2_W, P2_TOP, P2_FACE, P2_CX, P1_CX = 1150, 1716, (.03, .13), 1540, 640
+PERSON, P_W, P_TOP = os.environ.get('PERSON'), (1080 if PERSON2 else 1260), (1700 if PERSON2 else 1430)     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 ART = os.environ.get('JUDUL_ART', os.path.join(HERE, '../src/assets/ggs-judul-akustik-malam-natal.png'))   # AI lettering of both title lines (transparent PNG); set JUDUL_ART='' for the font title
 ART_W, ART_Y = 1180, 545
@@ -31,14 +34,16 @@ p = p.crop(((p.width - W) // 2, p.height - H, (p.width - W) // 2 + W, p.height))
 sh = np.interp(ys, [0, HDR, 1900, 2300, H], [.78, .62, .5, 0, 0])[:, None, None]
 p = Image.fromarray((np.asarray(p, np.float32) * (1 - sh) + np.array(NIGHT, np.float32) * sh).astype(np.uint8))
 hdr = base.crop((0, 0, W, HDR - 10)); img.paste(p, (0, 0))
-if PERSON:
-    m = Image.open(PERSON).convert('RGBA'); m = m.resize((P_W, round(m.height * P_W / m.width)), Image.LANCZOS)
+def orang(path, w, top, face, cx):
+    m = Image.open(path).convert('RGBA'); m = m.resize((w, round(m.height * w / m.width)), Image.LANCZOS)
     a = m.getchannel('A'); A = np.asarray(a) > 128
     # centre the head, not the cut-out's box: the middle of the face rows (hair top to chin) goes on the poster's centre line
-    rows = [np.where(r)[0] for r in A[round(A.shape[0] * P_FACE[0]):round(A.shape[0] * P_FACE[1])]]
-    head = float(np.median([(r[0] + r[-1]) / 2 for r in rows if len(r)])); print('head centre in cut-out:', round(head), 'of', P_W)
-    pos = (round(CX - head), P_TOP)
+    rows = [np.where(r)[0] for r in A[round(A.shape[0] * face[0]):round(A.shape[0] * face[1])]]
+    head = float(np.median([(r[0] + r[-1]) / 2 for r in rows if len(r)])); print('head centre in cut-out:', round(head), 'of', w)
+    pos = (round(cx - head), top)
     shadow(img, a, pos, 60, .75, (0, 0, 0)); img.paste(tajam(m.convert('RGB'), 1.2, 50, 2), pos, a.filter(ImageFilter.GaussianBlur(1)))
+if PERSON2: orang(PERSON2, P2_W, P2_TOP, P2_FACE, P2_CX)
+if PERSON: orang(PERSON, P_W, P_TOP, P_FACE, P1_CX if PERSON2 else CX)
 # brand row keyed off BASE's paper header: the round Beauty badge as a disc, the rest by darkness and recoloured for the dark photo
 L = np.asarray(hdr.convert('L'), np.float32); key = np.clip((228 - L) / 130, 0, 1)
 xs = np.arange(W)[None, :]; yy = np.arange(HDR - 10)[:, None]
@@ -91,13 +96,33 @@ for text, w_, ink, line in ((WITH, ww, (255, 250, 244), ROSE), (OPEN, ow, YELLOW
     glow(lambda g: g.rounded_rectangle(wb, radius=62, fill=255), (0, 10), 14, .6)
     ImageDraw.Draw(img).rounded_rectangle(wb, radius=62, fill=NIGHT, outline=line, width=5)
     ImageDraw.Draw(img).text((x + 60 + w_ / 2, WY), text, font=wf, fill=ink, anchor='mm'); x += w_ + 160
-if PROMO_KICKER:
+def kartu(i, box):
+    glow(lambda g: g.rounded_rectangle(box, radius=56, fill=255), (0, 14), 22, .7)
+    cm = Image.new('L', (W, H), 0); ImageDraw.Draw(cm).rounded_rectangle(box, radius=56, fill=236)
+    img.paste(Image.new('RGB', (W, H), NIGHT), (0, 0), cm); d = ImageDraw.Draw(img)
+    d.rounded_rectangle(box, radius=56, outline=YELLOW if i == 0 else ROSE, width=6); return d
+if PROMO_KICKER and PERSON2:                                   # two people: wide cards in one row under the pills, above the heads
+    y0, hh, ww = WY + 108, 270, 990
+    for i in (0, 1):
+        x0 = 60 if i == 0 else W - 60 - ww; d = kartu(i, (x0, y0, x0 + ww, y0 + hh))
+        if i == 0:
+            d.text((x0 + 230, y0 + 128), f'{ALL_PCT}%', font=F2('anton', 190), fill=YELLOW, anchor='mm')
+            d.text((x0 + 450, y0 + 66), ' '.join(PROMO_KICKER.replace(' ', '  ')), font=F('dmsans', 30, 700), fill=GL, anchor='lm')
+            d.text((x0 + 450, y0 + 138), ALL_WHAT, font=F('dmsans', 62, 800), fill=(255, 250, 244), anchor='lm')
+            d.text((x0 + 450, y0 + 208), PROMO_UNTIL, font=F('dmsans', 36, 600), fill=GL, anchor='lm')
+        else:
+            lx, rx = x0 + 270, x0 + 735
+            d.text((lx, y0 + 70), ITEM, font=F('dmsans', 44, 800), fill=(255, 250, 244), anchor='mm')
+            d.text((lx, y0 + 128), ITEM_WHO, font=F('dmsans', 36, 600), fill=GL, anchor='mm')
+            nf = F('dmsans', 46, 600); nt = f'Rp {ITEM_NORMAL}'; nw = d.textlength(nt, font=nf)
+            d.text((lx, y0 + 200), nt, font=nf, fill=(190, 180, 176), anchor='mm'); d.line((lx - nw / 2 - 12, y0 + 203, lx + nw / 2 + 12, y0 + 203), fill=ROSE, width=6)
+            d.text((rx, y0 + 104), f'Rp {harga_promo(ITEM_NORMAL, ITEM_DISKON)}', font=F('dmsans', 84, 800), fill=YELLOW, anchor='mm')
+            bt = f'DISKON {round(ITEM_DISKON * 100)}%'; bf = F('dmsans', 38, 800); bw = d.textlength(bt, font=bf)
+            d.rounded_rectangle((rx - bw / 2 - 40, y0 + 172, rx + bw / 2 + 40, y0 + 232), radius=30, fill=ROSE); d.text((rx, y0 + 202), bt, font=bf, fill=(255, 255, 255), anchor='mm')
+elif PROMO_KICKER:
     for i in (0, 1):
         x0 = CARD_M if i == 0 else W - CARD_M - CARD_W; box = (x0, CARD_Y, x0 + CARD_W, CARD_Y + CARD_H); cx = x0 + CARD_W // 2
-        glow(lambda g: g.rounded_rectangle(box, radius=56, fill=255), (0, 14), 22, .7)
-        cm = Image.new('L', (W, H), 0); ImageDraw.Draw(cm).rounded_rectangle(box, radius=56, fill=236)
-        img.paste(Image.new('RGB', (W, H), NIGHT), (0, 0), cm); d = ImageDraw.Draw(img)
-        d.rounded_rectangle(box, radius=56, outline=YELLOW if i == 0 else ROSE, width=6)
+        d = kartu(i, box)
         if i == 0:
             d.text((cx, CARD_Y + 70), ' '.join(PROMO_KICKER.replace(' ', '  ')), font=F('dmsans', 34, 700), fill=GL, anchor='mm')
             d.text((cx, CARD_Y + 218), f'{ALL_PCT}%', font=F2('anton', 230), fill=YELLOW, anchor='mm')
