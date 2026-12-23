@@ -28,6 +28,11 @@ import cbdCreambath from "@/assets/ggs-beauty-cbd-creambath-lega.png";
 import nailArt1 from "@/assets/ggs-beauty-nail-art-natal-01.png";
 import nailArt2 from "@/assets/ggs-beauty-nail-art-polka-02.png";
 import nailArt3 from "@/assets/ggs-beauty-nail-art-cat-eye-pita-03.png";
+import nungguinMacet from "@/assets/ggs-beauty-konten-nungguin-macet.png";
+import nungguinHujan from "@/assets/ggs-beauty-konten-nungguin-hujan.png";
+import nungguinBanjir from "@/assets/ggs-beauty-konten-nungguin-banjir.png";
+import nungguinBeliung from "@/assets/ggs-beauty-konten-nungguin-beliung.png";
+import nungguinDemo from "@/assets/ggs-beauty-konten-nungguin-demo.png";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png";
 import hairDuo from "@/assets/ggs-beauty-hair-curly-we-are-open.png";
 import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
@@ -144,6 +149,14 @@ const CEWEK_TERBARU: Poster[] = [
   { label: "Dokumentasi Hari Ini", src: dokumentasi, file: "ggs-beauty-dokumentasi-hari-ini-HD.png", alt: "Hari Ini di GGS Beauty, Sabtu, 12 Desember 2026: header dan footer GGS Beauty dengan enam foto dokumentasi salon tanpa bingkai, nail, hair treatment, hair styling, pedicure, massage, dan ruang tunggu" },
 ];
 
+const KONTEN_LUCU: Poster[] = [
+  { label: "Nungguin Customer: Macet", src: nungguinMacet, file: "ggs-beauty-konten-nungguin-macet-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya macet total penuh mobil dan motor; keterangan Depannya lagi macet" },
+  { label: "Nungguin Customer: Hujan", src: nungguinHujan, file: "ggs-beauty-konten-nungguin-hujan-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya hujan deras dengan jalan basah dan kilat; keterangan Depannya lagi hujan deras" },
+  { label: "Nungguin Customer: Banjir", src: nungguinBanjir, file: "ggs-beauty-konten-nungguin-banjir-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya banjir cokelat dengan mobil terendam dan orang naik perahu karet; keterangan Depannya lagi banjir" },
+  { label: "Nungguin Customer: Puting Beliung", src: nungguinBeliung, file: "ggs-beauty-konten-nungguin-beliung-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya puting beliung dengan atap seng, payung dan kursi plastik beterbangan; keterangan Depannya lagi puting beliung" },
+  { label: "Nungguin Customer: Demo", src: nungguinDemo, file: "ggs-beauty-konten-nungguin-demo-HD.png", alt: "Konten lucu GGS Beauty: chat Customer \"oke kak, nanti aku ke store langsung aja\", lalu Team kita: tiga karyawan berblazer biru dongker terlihat dari belakang menunggu di depan toko di bawah papan logo GGS Beauty, sementara jalan di depannya demo ramai dengan bendera dan spanduk; keterangan Depannya lagi demo" },
+];
+
 const CONTACT: Poster[] = [
   { label: "Jam Buka", src: jamBuka, file: "ggs-jam-buka-beauty-barber-HD.png", alt: "We Are Open, jam buka GGS Beauty dan GGS Barber: foto ruang salon GGS Beauty, setiap hari 09.00 – 21.00, dan foto ruang GGS Barber, Minggu 08.00 – 22.00, dengan header dan footer gabungan" },
   { label: "Contact Center", src: contactCenter, file: "ggs-contact-center-beauty-barber-HD.png", alt: "Contact Center GGS Beauty dan GGS Barber: kode QR WhatsApp, GGS Beauty WA 0823-4277-7723 Instagram @ggsbeauty.hair.co, GGS Barber WA 0813-3335-9200 Instagram @hairstudio.ggs.grt" },
@@ -189,6 +202,7 @@ const GROUPS = [
   { label: "Hari Ini Libur", posters: LIBUR },
   { label: "Pakem Cowok", posters: [] },
   { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
+  { label: "Konten Lucu", posters: KONTEN_LUCU },
   { label: "Contact Center", posters: CONTACT },
   { label: "Papan Ruangan", posters: PAPAN },
   { label: "SOP Karyawan", posters: SOP },
