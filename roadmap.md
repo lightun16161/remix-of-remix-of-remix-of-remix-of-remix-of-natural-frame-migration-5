@@ -172,3 +172,5 @@
 - [x] Akustik Malam Natal: tanggal, jam dan nama pindah ke bawah judul
 - [x] Akustik Malam Natal: promo akhir tahun di poster (30% all treatment, Keratin Smoothing cowok & cewek 750.000 jadi 375.000)
 - [x] Akustik Malam Natal: foto Si Mata Kaca dipaskan tepat di tengah
+- [x] Akustik Malam Natal: tulisan Terbuka untuk Umum di samping nama penampil
+- [x] Akustik Malam Natal: Keratin Smoothing khusus cewek

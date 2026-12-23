@@ -12,10 +12,11 @@ from harga_promo import harga_promo
 # promo shown on the event poster: two cards beside the performer's head (set PROMO_KICKER = '' to leave them out)
 PROMO_KICKER, PROMO_UNTIL = 'PROMO AKHIR TAHUN', 's.d. 31 Desember 2026'
 ALL_PCT, ALL_WHAT = 30, 'ALL TREATMENT'
-ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'KERATIN SMOOTHING', 'Cowok & Cewek', '750.000', .5
+ITEM, ITEM_WHO, ITEM_NORMAL, ITEM_DISKON = 'KERATIN SMOOTHING', 'Khusus Cewek', '750.000', .5
 CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, width and side margin of the promo cards
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
+OPEN = 'Terbuka untuk Umum'                                 # pill beside the performer's name ('' leaves it out)
 PHOTO = 'bg.png'
 P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
 PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
@@ -82,10 +83,14 @@ for text, w_, fill, ink in ((DATE, dw, YELLOW, NIGHT), (TIME, tw, ROSE, (255, 25
     d = ImageDraw.Draw(img); d.rounded_rectangle(box, radius=68, fill=fill); d.text((x + pad + w_ / 2, y), text, font=pf, fill=ink, anchor='mm')
     x += w_ + 2 * pad + gap
 wf = F('dmsans', 66, 700)
-ww = d.textlength(WITH, font=wf); wb = (CX - ww / 2 - 60, WY - 62, CX + ww / 2 + 60, WY + 62)
-glow(lambda g: g.rounded_rectangle(wb, radius=62, fill=255), (0, 10), 14, .6)
-ImageDraw.Draw(img).rounded_rectangle(wb, radius=62, fill=NIGHT)
-ImageDraw.Draw(img).text((CX, WY), WITH, font=wf, fill=(255, 250, 244), anchor='mm')
+ww = d.textlength(WITH, font=wf); ow = d.textlength(OPEN, font=wf) if OPEN else 0
+x = CX - (ww + 120 + (ow + 120 + 40 if OPEN else 0)) / 2      # the name pill, with the OPEN pill beside it when set
+for text, w_, ink, line in ((WITH, ww, (255, 250, 244), None), (OPEN, ow, YELLOW, YELLOW)):
+    if not text: continue
+    wb = (x, WY - 62, x + w_ + 120, WY + 62)
+    glow(lambda g: g.rounded_rectangle(wb, radius=62, fill=255), (0, 10), 14, .6)
+    ImageDraw.Draw(img).rounded_rectangle(wb, radius=62, fill=NIGHT, outline=line, width=5)
+    ImageDraw.Draw(img).text((x + 60 + w_ / 2, WY), text, font=wf, fill=ink, anchor='mm'); x += w_ + 160
 if PROMO_KICKER:
     for i in (0, 1):
         x0 = CARD_M if i == 0 else W - CARD_M - CARD_W; box = (x0, CARD_Y, x0 + CARD_W, CARD_Y + CARD_H); cx = x0 + CARD_W // 2
