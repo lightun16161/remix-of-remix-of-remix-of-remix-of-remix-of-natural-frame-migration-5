@@ -164,3 +164,4 @@
 - [x] Poster Before/After Cowok: judul OLDSCHOOL jadi tipografi kreatif buatan AI (huruf balok bergerigi besar-kecil seperti contoh owner: OLD putih, SCHOOL emas, bayangan hitam tebal), tanpa tulisan "Perbedaan Potongan"
 - [x] Feed acara Akustik Malam Natal gabungan Beauty x Barber (Jumat 25 Desember 2026, 18.00 – selesai, bersama Si Mata Kaca), di Promo Bersama
 - [x] Akustik Malam Natal: foto Si Mata Kaca (kiriman owner, dipotong dari latarnya) dipasang di poster
+- [x] Akustik Malam Natal: latar gelap penuh sampai atas, logo kedua brand langsung di atas foto (tanpa kotak putih)

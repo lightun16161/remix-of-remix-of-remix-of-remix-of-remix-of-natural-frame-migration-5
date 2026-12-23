@@ -1,7 +1,8 @@
-"""GGS Beauty x GGS Barber "Akustik Malam Natal" event feed, 2160x2880: the two-brand paper header and footer
-(build_contact_center_collab.py above its "# --- content" marker) around one dark full-bleed stage photo, with a
-big yellow title, the date, the hours and the performer. Run with COLLAB_DIR holding collab.png, fonts/ (dmsans,
-anton, yellowtail TTFs) and the PHOTO file; the output path is the first argument."""
+"""GGS Beauty x GGS Barber "Akustik Malam Natal" event feed, 2160x2880: one dark stage photo fills the whole poster;
+the brand row is keyed off the collab paper header and recoloured for the dark photo, and the two-brand footer comes
+from build_contact_center_collab.py (above its "# --- content" marker). On top: a big yellow title, the date, the
+hours and the performer. Run with COLLAB_DIR holding collab.png, fonts/ (dmsans, anton, yellowtail TTFs) and the
+PHOTO file; the output path is the first argument."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_contact_center_collab.py')).read().split('# --- content')[0])
@@ -12,19 +13,31 @@ DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si M
 PHOTO = 'bg.png'
 PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; pills then move onto the chest
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
-HDR = 520                                    # paper header ends here on a rose and gold rule
-p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, (H - HDR) / p.height)
+HDR = 520                                    # the brand row (logos, wordmarks) sits above this line, straight on the photo
+p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
 p = tajam(p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS), 1.0, 60, 2)
-p = p.crop(((p.width - W) // 2, p.height - (H - HDR), (p.width - W) // 2 + W, p.height))
-# darken behind the words so they read on any photo
-sh = np.interp(ys[HDR:], [HDR, 1900, 2300, H], [.62, .5, 0, 0])[:, None, None]
+p = p.crop(((p.width - W) // 2, p.height - H, (p.width - W) // 2 + W, p.height))
+# darken behind the brand row and the words so they read on any photo
+sh = np.interp(ys, [0, HDR, 1900, 2300, H], [.78, .62, .5, 0, 0])[:, None, None]
 p = Image.fromarray((np.asarray(p, np.float32) * (1 - sh) + np.array(NIGHT, np.float32) * sh).astype(np.uint8))
-img.paste(p, (0, HDR))
+hdr = base.crop((0, 0, W, HDR - 10)); img.paste(p, (0, 0))
 if PERSON:
     m = Image.open(PERSON).convert('RGBA'); m = m.resize((P_W, round(m.height * P_W / m.width)), Image.LANCZOS)
     a = m.getchannel('A'); pos = (CX - P_W // 2, P_TOP)
     shadow(img, a, pos, 60, .75, (0, 0, 0)); img.paste(tajam(m.convert('RGB'), 1.2, 50, 2), pos, a.filter(ImageFilter.GaussianBlur(1)))
-d = ImageDraw.Draw(img); d.rectangle((0, HDR - 7, CX, HDR + 7), fill=ROSE); d.rectangle((CX, HDR - 7, W, HDR + 7), fill=GL)
+# brand row keyed off BASE's paper header: the round Beauty badge as a disc, the rest by darkness and recoloured for the dark photo
+L = np.asarray(hdr.convert('L'), np.float32); key = np.clip((228 - L) / 130, 0, 1)
+xs = np.arange(W)[None, :]; yy = np.arange(HDR - 10)[:, None]
+for x0, x1, y0, y1, col in ((560, 1045, 150, 386, (240, 62, 128)), (1045, 1110, 150, 400, GL), (1110, 1620, 150, 372, (255, 250, 244)),
+                            (700, 1500, 386, 440, (255, 226, 234)), (1620, W, 100, HDR - 10, (255, 250, 244))):
+    reg = key * ((xs >= x0) & (xs < x1) & (yy >= y0) & (yy < y1))
+    img.paste(Image.new('RGB', (W, HDR - 10), col), (0, 0), Image.fromarray((reg * 255).astype(np.uint8)))
+bx = np.where((key[:, :560] > .5).any(0))[0]; by = np.where((key[:, :560] > .5).any(1))[0]
+bc, br = ((bx[0] + bx[-1]) // 2, (by[0] + by[-1]) // 2), (bx[-1] - bx[0]) // 2 + 2
+disc = Image.new('L', (W * 2, (HDR - 10) * 2), 0)
+ImageDraw.Draw(disc).ellipse(((bc[0] - br) * 2, (bc[1] - br) * 2, (bc[0] + br) * 2, (bc[1] + br) * 2), fill=255)
+disc = disc.resize((W, HDR - 10), Image.LANCZOS); full = Image.new('L', (W, H), 0); full.paste(disc, (0, 0))
+shadow(img, full, (0, 8), 26, .7, (0, 0, 0)); img.paste(hdr, (0, 0), disc)
 shadow(img, both, (0, -10), 30, .5, (0, 0, 0)); shadow(img, med, (0, 12), 22, .5, (0, 0, 0))
 img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
 d = ImageDraw.Draw(img)
