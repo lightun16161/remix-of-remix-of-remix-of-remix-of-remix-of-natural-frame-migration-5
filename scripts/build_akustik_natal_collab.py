@@ -1,0 +1,52 @@
+"""GGS Beauty x GGS Barber "Akustik Malam Natal" event feed, 2160x2880: the two-brand paper header and footer
+(build_contact_center_collab.py above its "# --- content" marker) around one dark full-bleed stage photo, with a
+big yellow title, the date, the hours and the performer. Run with COLLAB_DIR holding collab.png, fonts/ (dmsans,
+anton, yellowtail TTFs) and the PHOTO file; the output path is the first argument."""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(HERE, 'build_contact_center_collab.py')).read().split('# --- content')[0])
+sys.path.insert(0, HERE)
+from pertajam_foto import tajam
+KICKER, TITLE, SCRIPT = 'L I V E   M U S I C', 'AKUSTIK', 'Malam Natal'
+DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
+PHOTO = 'bg.png'
+YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
+HDR = 520                                    # paper header ends here on a rose and gold rule
+p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, (H - HDR) / p.height)
+p = tajam(p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS), 1.0, 60, 2)
+p = p.crop(((p.width - W) // 2, p.height - (H - HDR), (p.width - W) // 2 + W, p.height))
+# darken behind the words so they read on any photo
+sh = np.interp(ys[HDR:], [HDR, 1900, 2300, H], [.62, .5, 0, 0])[:, None, None]
+p = Image.fromarray((np.asarray(p, np.float32) * (1 - sh) + np.array(NIGHT, np.float32) * sh).astype(np.uint8))
+img.paste(p, (0, HDR))
+d = ImageDraw.Draw(img); d.rectangle((0, HDR - 7, CX, HDR + 7), fill=ROSE); d.rectangle((CX, HDR - 7, W, HDR + 7), fill=GL)
+shadow(img, both, (0, -10), 30, .5, (0, 0, 0)); shadow(img, med, (0, 12), 22, .5, (0, 0, 0))
+img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
+d = ImageDraw.Draw(img)
+def F2(name, s): return ImageFont.truetype(FONTS + name + '.ttf', s)
+def glow(draw_fn, off, blur, strength):
+    m = Image.new('L', (W, H), 0); draw_fn(ImageDraw.Draw(m)); shadow(img, m, off, blur, strength, (0, 0, 0)); return m
+kf = F('dmsans', 50, 700); d.text((CX, 660), KICKER, font=kf, fill=GL, anchor='mm')
+kw = d.textlength(KICKER, font=kf)
+d.line((CX - kw / 2 - 260, 660, CX - kw / 2 - 50, 660), fill=ROSE, width=6); d.line((CX + kw / 2 + 50, 660, CX + kw / 2 + 260, 660), fill=GL, width=6)
+ts = 620
+while d.textlength(TITLE, font=F2('anton', ts)) > 1860: ts -= 6
+tf = F2('anton', ts)
+glow(lambda g: g.text((CX, 1010), TITLE, font=tf, fill=255, anchor='mm'), (14, 18), 10, .9)
+ImageDraw.Draw(img).text((CX, 1010), TITLE, font=tf, fill=YELLOW, anchor='mm')
+sf = F2('yellowtail', 330)
+glow(lambda g: g.text((CX, 1370), SCRIPT, font=sf, fill=255, anchor='mm', stroke_width=14), (8, 12), 8, .95)
+d = ImageDraw.Draw(img); d.text((CX, 1370), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm', stroke_width=14, stroke_fill=NIGHT)
+d.text((CX, 1370), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm')
+# date and hours side by side, performer underneath
+pf = F('dmsans', 62, 700); dw, tw = d.textlength(DATE, font=pf), d.textlength(TIME, font=pf); gap, pad, y = 40, 64, 1650
+x = CX - (dw + tw + 4 * pad + gap) / 2
+for text, w_, fill, ink in ((DATE, dw, YELLOW, NIGHT), (TIME, tw, ROSE, (255, 255, 255))):
+    box = (x, y - 68, x + w_ + 2 * pad, y + 68)
+    glow(lambda g: g.rounded_rectangle(box, radius=68, fill=255), (0, 10), 14, .6)
+    d = ImageDraw.Draw(img); d.rounded_rectangle(box, radius=68, fill=fill); d.text((x + pad + w_ / 2, y), text, font=pf, fill=ink, anchor='mm')
+    x += w_ + 2 * pad + gap
+wf = F('dmsans', 66, 700)
+glow(lambda g: g.text((CX, 1830), WITH, font=wf, fill=255, anchor='mm', stroke_width=6), (0, 6), 10, .9)
+ImageDraw.Draw(img).text((CX, 1830), WITH, font=wf, fill=(255, 250, 244), anchor='mm')
+img.save(sys.argv[1] if len(sys.argv) > 1 else DIR + 'akustik-natal.png', optimize=True)
