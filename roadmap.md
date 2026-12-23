@@ -177,3 +177,4 @@
 - [x] Akustik Malam Natal: kotak Bersama Si Mata Kaca hanya garis pinggir berwarna
 - [x] Akustik Malam Natal: jam mulai 17.00
 - [x] Konten lucu Beauty "nanti aku ke store langsung aja": 5 slide (macet, hujan, banjir, puting beliung, demo), logo di papan tiang diperjelas, teks pembuka
+- [x] Konten lucu Beauty: tulisan bawah "Depannya lagi …" dihapus dari kelima slide

@@ -1,14 +1,14 @@
 """GGS Beauty funny carousel "nanti aku ke store langsung aja", 2160x2880: one photo of the team waiting in front of the
 store (seen from behind) fills the slide; the customer's chat line and "Team kita :" sit top-left on a soft dark veil,
-the round sign on the pole gets the real Beauty logo pasted over its glow, and one label at the bottom names what is
-going on in the street. Usage: build_konten_nungguin_beauty.py OUT PHOTO "LABEL"; env FONTS (folder with dmsans.ttf),
+and the round sign on the pole gets the real Beauty logo pasted over its glow. No caption at the bottom (the owner
+removed it); an optional LABEL brings one back. Usage: build_konten_nungguin_beauty.py OUT PHOTO ["LABEL"]; env FONTS (folder with dmsans.ttf),
 LOGO (round Beauty logo, default src/assets/ggs-beauty-logo-papan.png)."""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from pertajam_foto import tajam
-OUT, PHOTO, LABEL = sys.argv[1:4]
+OUT, PHOTO = sys.argv[1:3]; LABEL = sys.argv[3] if len(sys.argv) > 3 else ''
 FONTS = os.environ.get('FONTS', '/tmp/nt/fonts/')
 LOGO = os.environ.get('LOGO', os.path.join(HERE, '../src/assets/ggs-beauty-logo-papan.png'))
 WHO, SAYS, TEAM = 'Customer :', ['oke kak, nanti aku ke', 'store langsung aja'], 'Team kita :'
@@ -40,7 +40,7 @@ else: print('sign not found')
 # soft dark veil top-left behind the words
 ys = np.arange(H, dtype=np.float32)[:, None]; xs = np.arange(W, dtype=np.float32)[None, :]
 v = np.interp(ys, [0, 620, 900], [.62, .45, 0]) * np.interp(xs, [0, 1300, 1700], [1, 1, .15])
-b = np.interp(ys, [2480, 2880], [0, .6]) * np.ones_like(xs)
+b = np.interp(ys, [2480, 2880], [0, .6 if LABEL else 0]) * np.ones_like(xs)
 a = np.maximum(v, b)[..., None]
 img = Image.fromarray((np.asarray(img, np.float32) * (1 - a) + np.array(INK, np.float32) * a).astype(np.uint8))
 def pill(x, cy, text, font, fill, ink, pad=56, hh=62, outline=None):
@@ -56,6 +56,7 @@ m = Image.new('L', (W, H), 0); dm = ImageDraw.Draw(m); dm.rounded_rectangle(bub,
 shadow(img, m, (0, 12), 18, .6); img.paste(Image.new('RGB', (W, H), PAPER), (0, 0), m); d = ImageDraw.Draw(img)
 for i, t in enumerate(SAYS): d.text((X + 65, 250 + 40 + 59 + 118 * i), t, font=sf, fill=INK, anchor='lm')
 pill(X, bub[3] + 170, TEAM, F(64, 700), INK, YELLOW, outline=YELLOW)
-lf = F(84, 800); lw = d.textlength(LABEL, font=lf)
-pill(W / 2 - lw / 2 - 70, 2760, LABEL, lf, YELLOW, INK, pad=70, hh=82)
+if LABEL:
+    lf = F(84, 800); lw = d.textlength(LABEL, font=lf)
+    pill(W / 2 - lw / 2 - 70, 2760, LABEL, lf, YELLOW, INK, pad=70, hh=82)
 img.save(OUT, optimize=True)
