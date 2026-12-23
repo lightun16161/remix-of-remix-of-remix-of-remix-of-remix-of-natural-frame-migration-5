@@ -13,6 +13,8 @@ DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si M
 PHOTO = 'bg.png'
 PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; pills then move onto the chest
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
+ART = os.environ.get('JUDUL_ART', os.path.join(HERE, '../src/assets/ggs-judul-akustik-malam-natal.png'))   # AI lettering of both title lines (transparent PNG); set JUDUL_ART='' for the font title
+ART_W, ART_Y = 1720, 740
 HDR = 520                                    # the brand row (logos, wordmarks) sits above this line, straight on the photo
 p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
 p = tajam(p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS), 1.0, 60, 2)
@@ -52,12 +54,17 @@ while d.textlength(TITLE, font=F2('anton', ts)) > 1860: ts -= 6
 tf = F2('anton', ts)
 TY, SY, PY, WY = (930, 1235, 2335, 2462) if PERSON else (1010, 1370, 1650, 1830)
 if PERSON: ts = 540; tf = F2('anton', ts)
-glow(lambda g: g.text((CX, TY), TITLE, font=tf, fill=255, anchor='mm'), (14, 18), 10, .9)
-ImageDraw.Draw(img).text((CX, TY), TITLE, font=tf, fill=YELLOW, anchor='mm')
-sf = F2('yellowtail', 330)
-glow(lambda g: g.text((CX, SY), SCRIPT, font=sf, fill=255, anchor='mm', stroke_width=14), (8, 12), 8, .95)
-d = ImageDraw.Draw(img); d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm', stroke_width=14, stroke_fill=NIGHT)
-d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm')
+if ART and os.path.exists(ART):
+    art = Image.open(ART).convert('RGBA'); art = art.resize((ART_W, round(art.height * ART_W / art.width)), Image.LANCZOS)
+    am = Image.new('L', (W, H), 0); am.paste(art.getchannel('A'), (CX - ART_W // 2, ART_Y))
+    shadow(img, am, (12, 16), 12, .9, (0, 0, 0)); img.paste(art, (CX - ART_W // 2, ART_Y), art); d = ImageDraw.Draw(img)
+else:
+    glow(lambda g: g.text((CX, TY), TITLE, font=tf, fill=255, anchor='mm'), (14, 18), 10, .9)
+    ImageDraw.Draw(img).text((CX, TY), TITLE, font=tf, fill=YELLOW, anchor='mm')
+    sf = F2('yellowtail', 330)
+    glow(lambda g: g.text((CX, SY), SCRIPT, font=sf, fill=255, anchor='mm', stroke_width=14), (8, 12), 8, .95)
+    d = ImageDraw.Draw(img); d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm', stroke_width=14, stroke_fill=NIGHT)
+    d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm')
 # date and hours side by side, performer underneath
 pf = F('dmsans', 62, 700); dw, tw = d.textlength(DATE, font=pf), d.textlength(TIME, font=pf); gap, pad, y = 40, 64, PY
 x = CX - (dw + tw + 4 * pad + gap) / 2

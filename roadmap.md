@@ -165,3 +165,4 @@
 - [x] Feed acara Akustik Malam Natal gabungan Beauty x Barber (Jumat 25 Desember 2026, 18.00 – selesai, bersama Si Mata Kaca), di Promo Bersama
 - [x] Akustik Malam Natal: foto Si Mata Kaca (kiriman owner, dipotong dari latarnya) dipasang di poster
 - [x] Akustik Malam Natal: latar gelap penuh sampai atas, logo kedua brand langsung di atas foto (tanpa kotak putih)
+- [x] Akustik Malam Natal: judul memakai huruf unik seperti contoh poster Acoustic Night
