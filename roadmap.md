@@ -167,3 +167,5 @@
 - [x] Akustik Malam Natal: latar gelap penuh sampai atas, logo kedua brand langsung di atas foto (tanpa kotak putih)
 - [x] Akustik Malam Natal: judul memakai huruf unik seperti contoh poster Acoustic Night
 - [x] Akustik Malam Natal: judul dikecilkan, tulisan "Live Music" dihapus
+- [ ] Akustik Malam Natal: rapikan potongan foto Si Mata Kaca (tepi rambut/kepala terlihat terpotong-potong)
+- [ ] Akustik Malam Natal: gitar di belakang Si Mata Kaca terlihat menembus muka, pisahkan dari kepala

@@ -11,10 +11,10 @@ from pertajam_foto import tajam
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
 PHOTO = 'bg.png'
-PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; pills then move onto the chest
+PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 ART = os.environ.get('JUDUL_ART', os.path.join(HERE, '../src/assets/ggs-judul-akustik-malam-natal.png'))   # AI lettering of both title lines (transparent PNG); set JUDUL_ART='' for the font title
-ART_W, ART_Y = 1280, 800
+ART_W, ART_Y = 1180, 545
 HDR = 520                                    # the brand row (logos, wordmarks) sits above this line, straight on the photo
 p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, H / p.height)
 p = tajam(p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS), 1.0, 60, 2)
@@ -49,7 +49,7 @@ def glow(draw_fn, off, blur, strength):
 ts = 620
 while d.textlength(TITLE, font=F2('anton', ts)) > 1860: ts -= 6
 tf = F2('anton', ts)
-TY, SY, PY, WY = (930, 1235, 2335, 2462) if PERSON else (1010, 1370, 1650, 1830)
+TY, SY, PY, WY = (930, 1235, 1135, 1305) if PERSON or os.environ.get('TATA_ORANG') else (1010, 1370, 1650, 1830)
 if PERSON: ts = 540; tf = F2('anton', ts)
 if ART and os.path.exists(ART):
     art = Image.open(ART).convert('RGBA'); art = art.resize((ART_W, round(art.height * ART_W / art.width)), Image.LANCZOS)
