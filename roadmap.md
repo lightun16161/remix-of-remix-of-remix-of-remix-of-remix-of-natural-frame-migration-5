@@ -174,3 +174,4 @@
 - [x] Akustik Malam Natal: foto Si Mata Kaca dipaskan tepat di tengah
 - [x] Akustik Malam Natal: tulisan Terbuka untuk Umum di samping nama penampil
 - [x] Akustik Malam Natal: Keratin Smoothing khusus cewek
+- [x] Akustik Malam Natal: kotak Bersama Si Mata Kaca hanya garis pinggir berwarna

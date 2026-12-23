@@ -85,7 +85,7 @@ for text, w_, fill, ink in ((DATE, dw, YELLOW, NIGHT), (TIME, tw, ROSE, (255, 25
 wf = F('dmsans', 66, 700)
 ww = d.textlength(WITH, font=wf); ow = d.textlength(OPEN, font=wf) if OPEN else 0
 x = CX - (ww + 120 + (ow + 120 + 40 if OPEN else 0)) / 2      # the name pill, with the OPEN pill beside it when set
-for text, w_, ink, line in ((WITH, ww, (255, 250, 244), None), (OPEN, ow, YELLOW, YELLOW)):
+for text, w_, ink, line in ((WITH, ww, (255, 250, 244), ROSE), (OPEN, ow, YELLOW, YELLOW)):
     if not text: continue
     wb = (x, WY - 62, x + w_ + 120, WY + 62)
     glow(lambda g: g.rounded_rectangle(wb, radius=62, fill=255), (0, 10), 14, .6)
