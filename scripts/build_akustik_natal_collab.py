@@ -17,6 +17,7 @@ CARD_Y, CARD_H, CARD_W, CARD_M = 1500, 480, 640, 60          # top row, height, 
 TITLE, SCRIPT = 'AKUSTIK', 'Malam Natal'
 DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
 PHOTO = 'bg.png'
+P_FACE = (.12, .30)                                         # share of the cut-out's height that holds the face, used to centre the head
 PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; the pills then sit under the title, above the head (TATA_ORANG=1 gives that layout without the cut-out)
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 ART = os.environ.get('JUDUL_ART', os.path.join(HERE, '../src/assets/ggs-judul-akustik-malam-natal.png'))   # AI lettering of both title lines (transparent PNG); set JUDUL_ART='' for the font title
@@ -31,7 +32,11 @@ p = Image.fromarray((np.asarray(p, np.float32) * (1 - sh) + np.array(NIGHT, np.f
 hdr = base.crop((0, 0, W, HDR - 10)); img.paste(p, (0, 0))
 if PERSON:
     m = Image.open(PERSON).convert('RGBA'); m = m.resize((P_W, round(m.height * P_W / m.width)), Image.LANCZOS)
-    a = m.getchannel('A'); pos = (CX - P_W // 2, P_TOP)
+    a = m.getchannel('A'); A = np.asarray(a) > 128
+    # centre the head, not the cut-out's box: the middle of the face rows (hair top to chin) goes on the poster's centre line
+    rows = [np.where(r)[0] for r in A[round(A.shape[0] * P_FACE[0]):round(A.shape[0] * P_FACE[1])]]
+    head = float(np.median([(r[0] + r[-1]) / 2 for r in rows if len(r)])); print('head centre in cut-out:', round(head), 'of', P_W)
+    pos = (round(CX - head), P_TOP)
     shadow(img, a, pos, 60, .75, (0, 0, 0)); img.paste(tajam(m.convert('RGB'), 1.2, 50, 2), pos, a.filter(ImageFilter.GaussianBlur(1)))
 # brand row keyed off BASE's paper header: the round Beauty badge as a disc, the rest by darkness and recoloured for the dark photo
 L = np.asarray(hdr.convert('L'), np.float32); key = np.clip((228 - L) / 130, 0, 1)
