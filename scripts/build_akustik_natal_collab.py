@@ -10,6 +10,7 @@ from pertajam_foto import tajam
 KICKER, TITLE, SCRIPT = 'L I V E   M U S I C', 'AKUSTIK', 'Malam Natal'
 DATE, TIME, WITH = 'Jumat, 25 Desember 2026', '18.00 – selesai', 'Bersama Si Mata Kaca'
 PHOTO = 'bg.png'
+PERSON, P_W, P_TOP = os.environ.get('PERSON'), 1260, 1430     # optional cut-out performer (RGBA): width and top row; pills then move onto the chest
 YELLOW, NIGHT = (255, 205, 40), (14, 12, 12)
 HDR = 520                                    # paper header ends here on a rose and gold rule
 p = Image.open(DIR + PHOTO).convert('RGB'); k = max(W / p.width, (H - HDR) / p.height)
@@ -19,6 +20,10 @@ p = p.crop(((p.width - W) // 2, p.height - (H - HDR), (p.width - W) // 2 + W, p.
 sh = np.interp(ys[HDR:], [HDR, 1900, 2300, H], [.62, .5, 0, 0])[:, None, None]
 p = Image.fromarray((np.asarray(p, np.float32) * (1 - sh) + np.array(NIGHT, np.float32) * sh).astype(np.uint8))
 img.paste(p, (0, HDR))
+if PERSON:
+    m = Image.open(PERSON).convert('RGBA'); m = m.resize((P_W, round(m.height * P_W / m.width)), Image.LANCZOS)
+    a = m.getchannel('A'); pos = (CX - P_W // 2, P_TOP)
+    shadow(img, a, pos, 60, .75, (0, 0, 0)); img.paste(tajam(m.convert('RGB'), 1.2, 50, 2), pos, a.filter(ImageFilter.GaussianBlur(1)))
 d = ImageDraw.Draw(img); d.rectangle((0, HDR - 7, CX, HDR + 7), fill=ROSE); d.rectangle((CX, HDR - 7, W, HDR + 7), fill=GL)
 shadow(img, both, (0, -10), 30, .5, (0, 0, 0)); shadow(img, med, (0, 12), 22, .5, (0, 0, 0))
 img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
@@ -32,14 +37,16 @@ d.line((CX - kw / 2 - 260, 660, CX - kw / 2 - 50, 660), fill=ROSE, width=6); d.l
 ts = 620
 while d.textlength(TITLE, font=F2('anton', ts)) > 1860: ts -= 6
 tf = F2('anton', ts)
-glow(lambda g: g.text((CX, 1010), TITLE, font=tf, fill=255, anchor='mm'), (14, 18), 10, .9)
-ImageDraw.Draw(img).text((CX, 1010), TITLE, font=tf, fill=YELLOW, anchor='mm')
+TY, SY, PY, WY = (930, 1235, 2335, 2462) if PERSON else (1010, 1370, 1650, 1830)
+if PERSON: ts = 540; tf = F2('anton', ts)
+glow(lambda g: g.text((CX, TY), TITLE, font=tf, fill=255, anchor='mm'), (14, 18), 10, .9)
+ImageDraw.Draw(img).text((CX, TY), TITLE, font=tf, fill=YELLOW, anchor='mm')
 sf = F2('yellowtail', 330)
-glow(lambda g: g.text((CX, 1370), SCRIPT, font=sf, fill=255, anchor='mm', stroke_width=14), (8, 12), 8, .95)
-d = ImageDraw.Draw(img); d.text((CX, 1370), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm', stroke_width=14, stroke_fill=NIGHT)
-d.text((CX, 1370), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm')
+glow(lambda g: g.text((CX, SY), SCRIPT, font=sf, fill=255, anchor='mm', stroke_width=14), (8, 12), 8, .95)
+d = ImageDraw.Draw(img); d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm', stroke_width=14, stroke_fill=NIGHT)
+d.text((CX, SY), SCRIPT, font=sf, fill=(255, 250, 244), anchor='mm')
 # date and hours side by side, performer underneath
-pf = F('dmsans', 62, 700); dw, tw = d.textlength(DATE, font=pf), d.textlength(TIME, font=pf); gap, pad, y = 40, 64, 1650
+pf = F('dmsans', 62, 700); dw, tw = d.textlength(DATE, font=pf), d.textlength(TIME, font=pf); gap, pad, y = 40, 64, PY
 x = CX - (dw + tw + 4 * pad + gap) / 2
 for text, w_, fill, ink in ((DATE, dw, YELLOW, NIGHT), (TIME, tw, ROSE, (255, 255, 255))):
     box = (x, y - 68, x + w_ + 2 * pad, y + 68)
@@ -47,6 +54,8 @@ for text, w_, fill, ink in ((DATE, dw, YELLOW, NIGHT), (TIME, tw, ROSE, (255, 25
     d = ImageDraw.Draw(img); d.rounded_rectangle(box, radius=68, fill=fill); d.text((x + pad + w_ / 2, y), text, font=pf, fill=ink, anchor='mm')
     x += w_ + 2 * pad + gap
 wf = F('dmsans', 66, 700)
-glow(lambda g: g.text((CX, 1830), WITH, font=wf, fill=255, anchor='mm', stroke_width=6), (0, 6), 10, .9)
-ImageDraw.Draw(img).text((CX, 1830), WITH, font=wf, fill=(255, 250, 244), anchor='mm')
+ww = d.textlength(WITH, font=wf); wb = (CX - ww / 2 - 60, WY - 62, CX + ww / 2 + 60, WY + 62)
+glow(lambda g: g.rounded_rectangle(wb, radius=62, fill=255), (0, 10), 14, .6)
+ImageDraw.Draw(img).rounded_rectangle(wb, radius=62, fill=NIGHT)
+ImageDraw.Draw(img).text((CX, WY), WITH, font=wf, fill=(255, 250, 244), anchor='mm')
 img.save(sys.argv[1] if len(sys.argv) > 1 else DIR + 'akustik-natal.png', optimize=True)
